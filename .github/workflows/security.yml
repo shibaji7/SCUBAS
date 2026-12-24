@@ -30,4 +30,7 @@ jobs:
           python -m pip install . pip-audit
 
       - name: Audit the installed dependencies
-        run: python -m pip_audit --progress-spinner off --skip-editable
+        # GHSA-rr9w-vmjp-9cg9 (CVE-2026-137940): Pillow <= 13.0.0, ImageMath integer divide or modulo can crash the process.
+        # No fixed release on 2026-12-24. Pillow comes in through matplotlib; SCUBAS does not use ImageMath.
+        # Remove this exception when a fixed Pillow is released.
+        run: python -m pip_audit --progress-spinner off --skip-editable --ignore-vuln GHSA-rr9w-vmjp-9cg9
