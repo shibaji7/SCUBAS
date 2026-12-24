@@ -44,7 +44,7 @@ When one is built, its module moves out of `scubas.future` in the same pull requ
 
 ## Known defects of 0.1.9
 
-Pinned as they are, not fixed (see `docs/dev/testing.md`). Each fix is a separate, approved change.
+Pinned as they are, not fixed (see `docs/dev/testing.md`), except the scale of `ifft` (ADR 0011). Each fix is a separate, approved change.
 
 ## Open decisions
 

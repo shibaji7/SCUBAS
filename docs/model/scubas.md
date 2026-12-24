@@ -171,10 +171,10 @@ $$
 The last two columns are computed with `OceanModel` for the Atlantic model; they reproduce the values printed in C2022 Table 4 (10.35, 4.86, 1.65, 0.95, 0.45, 0.19 mV/km and 20.66°, 25.0°, 31.22°, 36.88°, 41.93°, 36.37°).
 
 ```{figure} figures/synthetic_test.png
-:alt: Top left, the synthetic magnetic record over 72 hours between -330 and +310 nT. Bottom left, the analytic electric field in red between about -17 and +17 mV/km and the SCUBAS field in blue about twice as large, with ringing at the ends. Right, a scatter of the two with a fitted slope of 2.00 and a correlation of 0.99992.
+:alt: Top left, the synthetic magnetic record over 72 hours between -330 and +310 nT. Bottom left, the analytic electric field in red between about -17 and +17 mV/km and the SCUBAS field in blue on top of it, with ringing at the ends. Right, a scatter of the two with a fitted slope of 1.00 and a correlation of 0.99992.
 :width: 100%
 
-The six-sine test of C2022 Section 2.4.2 on 72 hours of one-minute data (the tapered 10 % at each end is left out of the comparison, as in C2022). The correlation is {{ synth_corr }}, as in the paper, but **the field that `to_Efields` returns is {{ synth_slope }} times the analytic field of C2022 Eq 25** (see [paper and code](#paper-and-code)).
+The six-sine test of C2022 Section 2.4.2 on 72 hours of one-minute data (the tapered 10 % at each end is left out of the comparison, as in C2022). The correlation is {{ synth_corr }}, as in the paper, and the fitted slope is {{ synth_slope }}. A constant offset of about 0.7 mV/km remains, which the slope does not include. Up to 0.2.0 the slope was 2.003 (see [paper and code](#paper-and-code)).
 ```
 
 ## 5. The emf of a section and of the cable
@@ -222,16 +222,16 @@ The model is checked against closed forms, at three levels.
 
 ### How well it works
 
-* **TAT-8, March 1989.** Calculated voltage variations of 67, 249, 406 and 763 V against about 75, 300, 450 and 700 V reported by Medford et al. (1989) for four events (B2024, Table 4); the authors caution that the largest events are those with uniform disturbances, which land observatories represent best.
-* **TAT-1 (1958) and TAT-8 (1989), digitised data.** A median percentage error below 30 % and a skill score above 0.85 (Chakraborty et al., 2026, abstract). The model does less well for fast, wave-like variations and when the structure of the current systems is not resolved; the data are digitised from printed figures, which adds error, and records of cable voltages are scarce because operators hold them privately.
+* **TAT-8, March 1989.** Calculated voltage variations of 67, 249, 406 and 763 V against about 75, 300, 450 and 700 V reported by Medford et al. (1989) for four events (B2024, Table 4); these values may have been computed with the doubled field (see [paper and code](#paper-and-code)) and need review by the authors; the authors caution that the largest events are those with uniform disturbances, which land observatories represent best.
+* **TAT-1 (1958) and TAT-8 (1989), digitised data.** The released model output of this study was computed with the doubled field, so these scores need review by the authors. A median percentage error below 30 % and a skill score above 0.85 (Chakraborty et al., 2026, abstract). The model does less well for fast, wave-like variations and when the structure of the current systems is not resolved; the data are digitised from printed figures, which adds error, and records of cable voltages are scarce because operators hold them privately.
 
 ## Paper and code
 
-Where the code does something the papers do not say, or differs from them, the difference is listed here and not smoothed over. None has been changed: the 0.1.9 behaviour is pinned by the [compatibility suite](../dev/testing.md) and a change is a separate, approved step ([known defects](../dev/testing.md#known-defects)).
+Where the code does something the papers do not say, or differs from them, the difference is listed here and not smoothed over. Except for the scale of the field, none has been changed: the 0.1.9 behaviour is pinned by the [compatibility suite](../dev/testing.md) and a change is a separate, approved step ([known defects](../dev/testing.md#known-defects)).
 
-| What | The paper | The code (0.1.9, unchanged) |
+| What | The paper | The code |
 |---|---|---|
-| Scale of the field | C2022 Eq 25 and Figure 5: the numerical field equals the analytic field (correlation $1 - 10^{-6}$, slope 1 in the plot of the two) | `OceanModel.to_Efields` returns **twice** the analytic field (slope {{ synth_slope }} in the test above). `scubas.utils.ifft` multiplies by `2 * n`; the factor was `n` until the commit of 2023-02-20, so `ifft(fft(x))` is `2 x`. Pinned in `tests/test_docs_model.py`. Whether the factor is intended is for the authors to decide |
+| Scale of the field | C2022 Eq 25 and Figure 5: the numerical field equals the analytic field (correlation $1 - 10^{-6}$, slope 1 in the plot of the two) | The same, slope {{ synth_slope }} in the test above. **Up to 0.2.0 `OceanModel.to_Efields` returned twice the analytic field**, because `scubas.utils.ifft` multiplied by `2 * n`; it is corrected ([ADR 0011](../dev/adr/0011-inverse-fft-scale-is-corrected.md)) |
 | Taper | "Remove mean and trend and taper the ends" (C2022 Section 2.2) | The baseline is the median of the first 120 samples, not a mean or a trend. The cosine ramp is computed from the elapsed time in seconds divided by the number of samples, so it is a smooth ramp only for one-second data; for one-minute data it oscillates between 0 and 1 over the first and last tenth of the record. The default taper is `p = 0.1` |
 | Seawater conductivity | 0.25 Ω m (BP2003); 0.3 Ω m (C2022 Table 2, B2023 Table 1); 4 S/m, that is 0.25 Ω m (B2024, Section 4.1); 3 S/m (Chakraborty et al., 2026, Section 2.3) | The built-in profiles use 0.3 Ω m. The papers' values differ by a factor of up to 1.3 and the transfer function depends on them, so a result should state which was used |
 | Section lengths | $\delta\lambda$ and $\delta\phi$ are differences (C2022 Eqs 4 and 5) | Absolute differences: a section laid north-east and the same section laid south-west have the same lengths, and the sign of the emf is set only by the field |

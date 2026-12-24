@@ -8,6 +8,13 @@ and including 0.1.9 were released under the MIT license (see NOTICE.md).
 -->
 # Extreme Value Analysis (EVA) of TAT-8 Cable Voltages
 
+:::{admonition} Voltages on this page are under review
+:class: warning
+
+The figures were made with a SCUBAS version that is likely to have doubled every field computed from a magnetic record
+([ADR 0011](../dev/adr/0011-inverse-fft-scale-is-corrected.md)). If so, the voltages are about twice too large. They have not been recomputed.
+:::
+
 ## Overview
 
 Extreme Value Analysis (EVA) offers a practical way to quantify how often damaging voltages might appear on a long-haul submarine cable during severe geomagnetic disturbances (GMDs). Here we revisit the TAT-8 trans-Atlantic system by transforming three decades (1990–2020) of hourly geomagnetic data from Fredericksburg (FRD), St. John’s (STJ), and Hartland (HAD) into induced electric fields with SCUBAS. For each of the TAT-8 western, middle, and eastern sections we extract annual maxima, fit both generalized extreme value and generalized Pareto families, then convert the fitted distributions into return-period curves.

@@ -38,8 +38,10 @@ Behaviour of 0.1.9 that looks wrong but that users or published results may depe
 - Layer thicknesses are in metres although the `Site` docstrings say km.
 - The LITHO1.0 model is downloaded over plain HTTP, without an integrity check, into `.scubas_config/` of the working directory the first time `ConductivityProfile` is used (see `SECURITY.md`).
 - Two guards (`add_active_termination` before the E-field exists, `_pot_alongCS_` before the nodal solution) behave differently from what their messages suggest.
-- `scubas.utils.ifft` multiplies by `2 * n` (it was `n` until 2023-02-20), so `ifft(fft(x))` is `2 x` and `OceanModel.to_Efields` returns **twice** the analytic field of Chakraborty et al. (2022), Eq 25.
 - `Preprocess.get_tapering_function` builds the cosine ramp from the elapsed time in seconds divided by the number of samples: a smooth ramp for one-second data only; for one-minute data it oscillates over the first and last tenth of the record.
+
+One defect of 0.1.9 has been fixed in place, by exception: the scale of `scubas.utils.ifft`, which doubled every field computed from
+a magnetic record ([ADR 0011](adr/0011-inverse-fft-scale-is-corrected.md)).
 
 A fix is a separate pull request that you approve one by one; an output-changing fix goes behind a new function or option, never
 silently, and updates the one test here and the changelog.

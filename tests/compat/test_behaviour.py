@@ -63,8 +63,11 @@ def test_metadata_is_unchanged(run):
 
 
 def test_the_1989_event_keeps_its_headline_numbers(run):
-    """A human-readable anchor in case the baseline file is ever regenerated: the TAT-8 potential peaks stay in the published range."""
+    """A human-readable anchor in case the baseline file is ever regenerated: the TAT-8 potential peak.
+
+    It was 392.7 V up to 0.2.0, when the inverse FFT doubled the field (ADR 0011).
+    """
     arrays, _ = run
     stats = arrays["event1989|tot_params|Vt(v)#stats"]
     assert stats[0] == 4320
-    assert 390.0 < stats[4] < 395.0  # largest |V_TAT-8| in volts
+    assert 195.0 < stats[4] < 197.5  # largest |V_TAT-8| in volts

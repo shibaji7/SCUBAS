@@ -79,11 +79,17 @@ def fft(
 def ifft(Y: Sequence[complex]) -> np.ndarray:
     """
     Inverse FFT matching the scaling used in :func:`fft`.
+
+    :func:`fft` returns ``2 / N`` times the real FFT of ``N`` samples, which has
+    ``n = N / 2 + 1`` values when ``N`` is even, so the inverse is
+    ``N / 2 = n - 1`` times the inverse real FFT and ``ifft(fft(x)[0])`` is ``x``
+    (NumPy real FFT definitions). Up to 0.2.0 the factor was ``2 * n``, which
+    doubled every field computed from a magnetic record.
     """
     spectrum = np.asarray(Y, dtype=complex)
     if spectrum.size == 0:
         raise ValueError("IFFT requires at least one sample.")
-    return np.fft.irfft(spectrum) * 2 * spectrum.size
+    return np.fft.irfft(spectrum) * (spectrum.size - 1)
 
 
 def component_mappings(field: str = "B2E", comp: str = "X") -> str:
