@@ -457,10 +457,10 @@ def test_the_synthetic_test_reproduces_the_shape_of_the_analytic_field():
     assert np.corrcoef(analytic, numeric)[0, 1] > 0.9999
 
 
-def test_the_field_the_code_returns_is_twice_the_analytic_field():
-    """Known defect, recorded: ``ifft(fft(x))`` is 2 x since the commit of 2023-02-20, so ``to_Efields`` is twice C2022 Eq 25 (docs/dev/testing.md)."""
+def test_the_field_the_code_returns_has_the_size_of_the_analytic_field():
+    """C2022 Eq 25, amplitude as well as shape: a correlation cannot see a wrong scale (it was 2 up to 0.2.0, ADR 0011)."""
     analytic, numeric = synthetic_run()
-    assert np.polyfit(analytic, numeric, 1)[0] == pytest.approx(2.0, abs=0.01)
+    assert np.polyfit(analytic, numeric, 1)[0] == pytest.approx(1.0, abs=0.005)
 
 
 def test_the_north_and_east_lengths_are_eqs_4_and_5_of_c2022():

@@ -93,22 +93,6 @@ def test_potential_profile_before_the_nodal_solution_fails_with_an_attribute_err
         tl._pot_alongCS_()
 
 
-def test_ifft_of_fft_returns_twice_the_signal():
-    """``ifft`` multiplies by ``2 n`` (it was ``n`` before the commit of 2023-02-20), so the round trip doubles the signal.
-
-    This is why ``OceanModel.to_Efields`` returns twice the analytic field of Chakraborty et al. (2022), Eq 25 (see
-    ``tests/test_docs_model.py``).
-    """
-    from scubas.utils import fft, ifft
-
-    t = np.arange(1000)
-    x = np.sin(2 * np.pi * t / 50.0)
-    spectrum, _ = fft(x, 60.0)
-    assert np.abs(ifft(spectrum)).max() / np.abs(x).max() == pytest.approx(
-        2.0, abs=0.01
-    )
-
-
 def test_the_taper_ramp_depends_on_the_cadence_of_the_record():
     """The cosine ramp uses elapsed seconds over a sample count: smooth for one-second data, oscillating for one-minute data."""
     from scubas.models import Preprocess
