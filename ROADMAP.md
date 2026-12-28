@@ -48,6 +48,6 @@ Pinned as they are, not fixed (see `docs/dev/testing.md`), except the scale of `
 
 ## Open decisions
 
-The date of the next release (0.2.0 is the agreed version) and who tags it, the author list for `CITATION.cff`, and which
+The author list for `CITATION.cff`, and which
 known defects to fix and how (a new function or option when the output changes). Changes to the model itself are decided by the
 maintainers and the published studies; none is committed here.

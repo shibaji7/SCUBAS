@@ -1,6 +1,6 @@
 # ADR 0011: the scale of the inverse FFT is corrected in place
 
-**Status:** proposed (2026-12-24); merging the pull request accepts it.
+**Status:** accepted (2026-12-24, by merging #33); released in 0.3.0.
 
 **Context.** `scubas.utils.fft` returns `2 / N` times the real FFT, and `ifft` multiplied the inverse by `2 * n` with `n = N / 2 + 1`.
 The round trip returned `2 (1 + 2 / N)` times the signal, so every electric field computed from a magnetic record, and every voltage
